@@ -22,14 +22,13 @@ except Exception as e:
 
 import tkinter as tk
 
-def runApp():
+if True:
         RUTA_IMAGEN = os.getenv('appdata')+'/pythonAssetCatche.png'
         MARGEN = 0
         PORCENTAJE = 0.02
         
         root = tk.Tk()
         root.overrideredirect(True)
-        root.attributes('-topmost', True)
         
         # Resolución de la pantalla
         pantalla_ancho = root.winfo_screenwidth()
@@ -59,10 +58,6 @@ def runApp():
         x = pantalla_ancho - root.winfo_width() - MARGEN
         y = pantalla_alto - root.winfo_height() - MARGEN
         
-        def reset():
-                root.destroy()
-                runApp()
-        
         root.geometry(f"+{x}+{y}")
-        root.after(5000, reset)
+        root.after(5000, lambda: root.attributes('-topmost', True))
         root.mainloop()
