@@ -12,8 +12,6 @@ while True:
     #time.sleep(900)
     #webbrowser.open("https://mail.google.com")
 #import time
-while True:
-        pass
 
 try:
         urlretrieve(
