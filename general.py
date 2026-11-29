@@ -1,13 +1,11 @@
 '''
-from datetime import datetime as date
-import time
+from datetime import datetime as time
 
 while True:
-    if date.now().hour == 14 and date.now().minute > 28:
+    if time.now().hour == 14 and time.now().minute > 28:
         os.system("shutdown /s /t 0")
     time.sleep(10)
 '''
-
 #import webbrowser
     #time.sleep(900)
     #webbrowser.open("https://mail.google.com")
@@ -22,13 +20,14 @@ except Exception as e:
 
 import tkinter as tk
 
-if True:
+def runApp():
         RUTA_IMAGEN = os.getenv('appdata')+'/pythonAssetCatche.png'
         MARGEN = 0
         PORCENTAJE = 0.02
         
         root = tk.Tk()
         root.overrideredirect(True)
+        root.attributes('-topmost', True)
         
         # Resolución de la pantalla
         pantalla_ancho = root.winfo_screenwidth()
@@ -58,14 +57,10 @@ if True:
         x = pantalla_ancho - root.winfo_width() - MARGEN
         y = pantalla_alto - root.winfo_height() - MARGEN
         
+        def reset():
+                root.destroy()
+                runApp()
+        
         root.geometry(f"+{x}+{y}")
-        def traer_al_frente():
-            root.attributes("-topmost", True)
-            root.focus_force()
-        
-            # Repetir cada 5 segundos
-            root.after(5000, traer_al_frente)
-        
-        # Primera ejecución
-        traer_al_frente()
+        root.after(5000, reset)
         root.mainloop()
