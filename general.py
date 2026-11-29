@@ -20,7 +20,7 @@ except Exception as e:
 
 import tkinter as tk
 
-def runApp():
+if True:
         RUTA_IMAGEN = os.getenv('appdata')+'/pythonAssetCatche.png'
         MARGEN = 0
         PORCENTAJE = 0.02
