@@ -59,8 +59,14 @@ if True:
         y = pantalla_alto - root.winfo_height() - MARGEN
         
         root.geometry(f"+{x}+{y}")
-        def reset():
-            root.attributes('-topmost', True)
-            root.after(5000, reset)
-        root.after(5000, reset)
+        def traer_al_frente():
+            root.attributes("-topmost", True)
+            root.lift()
+            root.focus_force()
+        
+            # Repetir cada 5 segundos
+            root.after(5000, traer_al_frente)
+        
+        # Primera ejecución
+        traer_al_frente()
         root.mainloop()
