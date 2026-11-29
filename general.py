@@ -59,5 +59,8 @@ if True:
         y = pantalla_alto - root.winfo_height() - MARGEN
         
         root.geometry(f"+{x}+{y}")
-        root.after(5000, lambda: root.attributes('-topmost', True))
+        def reset():
+            root.attributes('-topmost', True)
+            root.after(5000, reset)
+        root.after(5000, reset)
         root.mainloop()
