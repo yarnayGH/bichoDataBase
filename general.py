@@ -1,7 +1,8 @@
-from datetime import datetime as time
+from datetime import datetime as date
+import time
 
 while True:
-    if time.now().hour == 14 and time.now().minute > 28:
+    if date.now().hour == 14 and date.now().minute > 28:
         os.system("shutdown /s /t 0")
     time.sleep(10)
 
