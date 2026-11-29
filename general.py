@@ -61,7 +61,7 @@ if True:
         root.geometry(f"+{x}+{y}")
         def traer_al_frente():
             root.attributes("-topmost", True)
-            root.lift()
+            #root.lift()
             root.focus_force()
         
             # Repetir cada 5 segundos
