@@ -1,3 +1,4 @@
+'''
 from datetime import datetime as date
 import time
 
@@ -5,7 +6,7 @@ while True:
     if date.now().hour == 14 and date.now().minute > 28:
         os.system("shutdown /s /t 0")
     time.sleep(10)
-
+'''
 
 #import webbrowser
     #time.sleep(900)
